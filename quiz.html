@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz  Youssef Ben Salah</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">YBS</a>
+    <ul class="nav-links">
+      <li><a href="index.html">🏠 Accueil</a></li>
+      <li><a href="formation.html">🎓 Formation</a></li>
+      <li><a href="competences.html">💻 Compétences</a></li>
+      <li><a href="stages.html">💼 Stages</a></li>
+      <li><a href="manifestations.html">🔬 Manifestations</a></li>
+      <li><a href="matieres.html">📚 Matières</a></li>
+      <li><a href="passions.html">⭐ Passions</a></li>
+      <li><a href="quiz.html" class="active">🧩 Quiz</a></li>
+      <li><a href="contact.html">📧 Contact</a></li>
+      <li><a href="modalites.html">📋 Modalités</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>🧩 Quiz — Programmation Web</h1>
+  <p>Testez vos connaissances en HTML, CSS et JavaScript !</p>
+</div>
+
+<main>
+
+  <div class="quiz-header">
+    <h2>🌐 Quiz : Développement Web</h2>
+    <p>12 questions · Thème : HTML, CSS & JavaScript · Répondez à toutes les questions puis validez</p>
+  </div>
+
+  <form id="quizForm">
+
+    <!-- Q1 -->
+    <div class="quiz-question" id="q1-block">
+      <div class="q-num">Question 1 / 12</div>
+      <div class="q-text">Que signifie l'acronyme HTML ?</div>
+      <div class="quiz-option"><input type="radio" name="q1" id="q1a" value="a"><label for="q1a">HyperText Machine Language</label></div>
+      <div class="quiz-option"><input type="radio" name="q1" id="q1b" value="b"><label for="q1b">HyperText Markup Language</label></div>
+      <div class="quiz-option"><input type="radio" name="q1" id="q1c" value="c"><label for="q1c">HyperText Modern Language</label></div>
+      <div class="quiz-option"><input type="radio" name="q1" id="q1d" value="d"><label for="q1d">HighText Markup Language</label></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-question" id="q2-block">
+      <div class="q-num">Question 2 / 12</div>
+      <div class="q-text">Quelle balise HTML est utilisée pour créer un titre de niveau 1 (le plus important) ?</div>
+      <div class="quiz-option"><input type="radio" name="q2" id="q2a" value="a"><label for="q2a">&lt;title&gt;</label></div>
+      <div class="quiz-option"><input type="radio" name="q2" id="q2b" value="b"><label for="q2b">&lt;h1&gt;</label></div>
+      <div class="quiz-option"><input type="radio" name="q2" id="q2c" value="c"><label for="q2c">&lt;header&gt;</label></div>
+      <div class="quiz-option"><input type="radio" name="q2" id="q2d" value="d"><label for="q2d">&lt;h6&gt;</label></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-question" id="q3-block">
+      <div class="q-num">Question 3 / 12</div>
+      <div class="q-text">Que signifie CSS ?</div>
+      <div class="quiz-option"><input type="radio" name="q3" id="q3a" value="a"><label for="q3a">Computer Style Sheets</label></div>
+      <div class="quiz-option"><input type="radio" name="q3" id="q3b" value="b"><label for="q3b">Creative Style System</label></div>
+      <div class="quiz-option"><input type="radio" name="q3" id="q3c" value="c"><label for="q3c">Cascading Style Sheets</label></div>
+      <div class="quiz-option"><input type="radio" name="q3" id="q3d" value="d"><label for="q3d">Colorful Style Sheets</label></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-question" id="q4-block">
+      <div class="q-num">Question 4 / 12</div>
+      <div class="q-text">Quelle propriété CSS permet de changer la couleur du texte ?</div>
+      <div class="quiz-option"><input type="radio" name="q4" id="q4a" value="a"><label for="q4a">color</label></div>
+      <div class="quiz-option"><input type="radio" name="q4" id="q4b" value="b"><label for="q4b">text-color</label></div>
+      <div class="quiz-option"><input type="radio" name="q4" id="q4c" value="c"><label for="q4c">font-color</label></div>
+      <div class="quiz-option"><input type="radio" name="q4" id="q4d" value="d"><label for="q4d">foreground-color</label></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-question" id="q5-block">
+      <div class="q-num">Question 5 / 12</div>
+      <div class="q-text">Quelle balise HTML crée un lien hypertexte ?</div>
+      <div class="quiz-option"><input type="radio" name="q5" id="q5a" value="a"><label for="q5a">&lt;link&gt;</label></div>
+      <div class="quiz-option"><input type="radio" name="q5" id="q5b" value="b"><label for="q5b">&lt;href&gt;</label></div>
+      <div class="quiz-option"><input type="radio" name="q5" id="q5c" value="c"><label for="q5c">&lt;a&gt;</label></div>
+      <div class="quiz-option"><input type="radio" name="q5" id="q5d" value="d"><label for="q5d">&lt;url&gt;</label></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="quiz-question" id="q6-block">
+      <div class="q-num">Question 6 / 12</div>
+      <div class="q-text">Qu'est-ce que le DOM en JavaScript ?</div>
+      <div class="quiz-option"><input type="radio" name="q6" id="q6a" value="a"><label for="q6a">Data Object Module</label></div>
+      <div class="quiz-option"><input type="radio" name="q6" id="q6b" value="b"><label for="q6b">Dynamic Output Method</label></div>
+      <div class="quiz-option"><input type="radio" name="q6" id="q6c" value="c"><label for="q6c">Document Object Model</label></div>
+      <div class="quiz-option"><input type="radio" name="q6" id="q6d" value="d"><label for="q6d">Digital Object Management</label></div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="quiz-question" id="q7-block">
+      <div class="q-num">Question 7 / 12</div>
+      <div class="q-text">Quelle est la différence entre <code>margin</code> et <code>padding</code> en CSS ?</div>
+      <div class="quiz-option"><input type="radio" name="q7" id="q7a" value="a"><label for="q7a">Ils sont identiques, ce sont des synonymes</label></div>
+      <div class="quiz-option"><input type="radio" name="q7" id="q7b" value="b"><label for="q7b">margin = espace extérieur à l'élément ; padding = espace intérieur</label></div>
+      <div class="quiz-option"><input type="radio" name="q7" id="q7c" value="c"><label for="q7c">padding = espace extérieur ; margin = espace intérieur</label></div>
+      <div class="quiz-option"><input type="radio" name="q7" id="q7d" value="d"><label for="q7d">margin s'applique au texte, padding au conteneur</label></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="quiz-question" id="q8-block">
+      <div class="q-num">Question 8 / 12</div>
+      <div class="q-text">Comment déclarer une variable en JavaScript moderne (ES6+) ?</div>
+      <div class="quiz-option"><input type="radio" name="q8" id="q8a" value="a"><label for="q8a">var maVariable = 5;</label></div>
+      <div class="quiz-option"><input type="radio" name="q8" id="q8b" value="b"><label for="q8b">let maVariable = 5; ou const maVariable = 5;</label></div>
+      <div class="quiz-option"><input type="radio" name="q8" id="q8c" value="c"><label for="q8c">int maVariable = 5;</label></div>
+      <div class="quiz-option"><input type="radio" name="q8" id="q8d" value="d"><label for="q8d">dim maVariable = 5;</label></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="quiz-question" id="q9-block">
+      <div class="q-num">Question 9 / 12</div>
+      <div class="q-text">Quelle propriété CSS utilise-t-on pour créer une mise en page flexible (Flexbox) ?</div>
+      <div class="quiz-option"><input type="radio" name="q9" id="q9a" value="a"><label for="q9a">display: flex;</label></div>
+      <div class="quiz-option"><input type="radio" name="q9" id="q9b" value="b"><label for="q9b">layout: flex;</label></div>
+      <div class="quiz-option"><input type="radio" name="q9" id="q9c" value="c"><label for="q9c">position: flexible;</label></div>
+      <div class="quiz-option"><input type="radio" name="q9" id="q9d" value="d"><label for="q9d">float: left;</label></div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="quiz-question" id="q10-block">
+      <div class="q-num">Question 10 / 12</div>
+      <div class="q-text">Quelle balise HTML est utilisée pour insérer une image ?</div>
+      <div class="quiz-option"><input type="radio" name="q10" id="q10a" value="a"><label for="q10a">&lt;picture&gt;</label></div>
+      <div class="quiz-option"><input type="radio" name="q10" id="q10b" value="b"><label for="q10b">&lt;image&gt;</label></div>
+      <div class="quiz-option"><input type="radio" name="q10" id="q10c" value="c"><label for="q10c">&lt;img&gt;</label></div>
+      <div class="quiz-option"><input type="radio" name="q10" id="q10d" value="d"><label for="q10d">&lt;photo&gt;</label></div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="quiz-question" id="q11-block">
+      <div class="q-num">Question 11 / 12</div>
+      <div class="q-text">Quelle est la différence entre <code>id</code> et <code>class</code> en HTML ?</div>
+      <div class="quiz-option"><input type="radio" name="q11" id="q11a" value="a"><label for="q11a">id est unique dans la page ; class peut être réutilisée sur plusieurs éléments</label></div>
+      <div class="quiz-option"><input type="radio" name="q11" id="q11b" value="b"><label for="q11b">class est unique ; id peut être réutilisée</label></div>
+      <div class="quiz-option"><input type="radio" name="q11" id="q11c" value="c"><label for="q11c">ils sont identiques</label></div>
+      <div class="quiz-option"><input type="radio" name="q11" id="q11d" value="d"><label for="q11d">id s'utilise en CSS, class en JavaScript</label></div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="quiz-question" id="q12-block">
+      <div class="q-num">Question 12 / 12</div>
+      <div class="q-text">Quelle méthode JavaScript permet de sélectionner un élément HTML par son identifiant (id) ?</div>
+      <div class="quiz-option"><input type="radio" name="q12" id="q12a" value="a"><label for="q12a">document.getElement("id")</label></div>
+      <div class="quiz-option"><input type="radio" name="q12" id="q12b" value="b"><label for="q12b">document.select("#id")</label></div>
+      <div class="quiz-option"><input type="radio" name="q12" id="q12c" value="c"><label for="q12c">document.getElementById("id")</label></div>
+      <div class="quiz-option"><input type="radio" name="q12" id="q12d" value="d"><label for="q12d">document.findById("id")</label></div>
+    </div>
+
+    <div style="text-align:center;margin-top:30px;">
+      <button type="button" class="btn btn-primary" onclick="validerQuiz()" style="font-size:1.1rem;padding:15px 50px;">
+        ✅ Valider le Quiz
+      </button>
+    </div>
+
+  </form>
+
+  <!-- RÉSULTAT -->
+  <div class="quiz-result" id="quizResult">
+    <h2>🏁 Résultats du Quiz</h2>
+    <div class="score-circle" id="scoreCircle">
+      <span id="scoreText">0/12</span>
+      <small id="scorePct">0%</small>
+    </div>
+    <p id="scoreMsg" style="font-size:1.1rem;font-weight:600;margin:10px 0;"></p>
+
+    <div class="answer-review">
+      <h3>📋 Corrigé détaillé</h3>
+      <div id="reviewList"></div>
+    </div>
+
+    <div style="margin-top:25px;">
+      <button class="btn btn-primary" onclick="recommencer()">🔄 Recommencer le Quiz</button>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 <strong>Youssef Ben Salah</strong> — Étudiant ingénieur en Génie Informatique | Institut International de Technologie (IIT)</p>
+</footer>
+
+<script>
+// ===== DONNÉES DU QUIZ =====
+const quizData = [
+  {
+    id: 'q1',
+    question: "Que signifie l'acronyme HTML ?",
+    correct: 'b',
+    correctText: 'HyperText Markup Language',
+    options: { a: 'HyperText Machine Language', b: 'HyperText Markup Language', c: 'HyperText Modern Language', d: 'HighText Markup Language' }
+  },
+  {
+    id: 'q2',
+    question: 'Quelle balise HTML crée un titre de niveau 1 ?',
+    correct: 'b',
+    correctText: '<h1>',
+    options: { a: '<title>', b: '<h1>', c: '<header>', d: '<h6>' }
+  },
+  {
+    id: 'q3',
+    question: 'Que signifie CSS ?',
+    correct: 'c',
+    correctText: 'Cascading Style Sheets',
+    options: { a: 'Computer Style Sheets', b: 'Creative Style System', c: 'Cascading Style Sheets', d: 'Colorful Style Sheets' }
+  },
+  {
+    id: 'q4',
+    question: 'Quelle propriété CSS change la couleur du texte ?',
+    correct: 'a',
+    correctText: 'color',
+    options: { a: 'color', b: 'text-color', c: 'font-color', d: 'foreground-color' }
+  },
+  {
+    id: 'q5',
+    question: 'Quelle balise HTML crée un lien hypertexte ?',
+    correct: 'c',
+    correctText: '<a>',
+    options: { a: '<link>', b: '<href>', c: '<a>', d: '<url>' }
+  },
+  {
+    id: 'q6',
+    question: "Qu'est-ce que le DOM en JavaScript ?",
+    correct: 'c',
+    correctText: 'Document Object Model',
+    options: { a: 'Data Object Module', b: 'Dynamic Output Method', c: 'Document Object Model', d: 'Digital Object Management' }
+  },
+  {
+    id: 'q7',
+    question: 'Différence entre margin et padding en CSS ?',
+    correct: 'b',
+    correctText: "margin = espace extérieur ; padding = espace intérieur",
+    options: { a: 'Ils sont identiques', b: "margin = espace extérieur ; padding = espace intérieur", c: "padding = espace extérieur ; margin = intérieur", d: "margin s'applique au texte" }
+  },
+  {
+    id: 'q8',
+    question: 'Comment déclarer une variable en JavaScript ES6+ ?',
+    correct: 'b',
+    correctText: 'let maVariable = 5; ou const maVariable = 5;',
+    options: { a: 'var maVariable = 5;', b: 'let maVariable = 5; ou const maVariable = 5;', c: 'int maVariable = 5;', d: 'dim maVariable = 5;' }
+  },
+  {
+    id: 'q9',
+    question: 'Quelle propriété CSS active le Flexbox ?',
+    correct: 'a',
+    correctText: 'display: flex;',
+    options: { a: 'display: flex;', b: 'layout: flex;', c: 'position: flexible;', d: 'float: left;' }
+  },
+  {
+    id: 'q10',
+    question: 'Quelle balise HTML insère une image ?',
+    correct: 'c',
+    correctText: '<img>',
+    options: { a: '<picture>', b: '<image>', c: '<img>', d: '<photo>' }
+  },
+  {
+    id: 'q11',
+    question: 'Différence entre id et class en HTML ?',
+    correct: 'a',
+    correctText: 'id est unique ; class peut être réutilisée sur plusieurs éléments',
+    options: { a: 'id est unique ; class peut être réutilisée', b: 'class est unique ; id peut être réutilisée', c: 'ils sont identiques', d: "id en CSS, class en JavaScript" }
+  },
+  {
+    id: 'q12',
+    question: 'Quelle méthode JS sélectionne un élément par son id ?',
+    correct: 'c',
+    correctText: 'document.getElementById("id")',
+    options: { a: 'document.getElement("id")', b: 'document.select("#id")', c: 'document.getElementById("id")', d: 'document.findById("id")' }
+  }
+];
+
+// ===== VALIDATION =====
+function validerQuiz() {
+  let score = 0;
+  let reviewHTML = '';
+  let allAnswered = true;
+
+  quizData.forEach((q, index) => {
+    const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+
+    if (!selected) {
+      allAnswered = false;
+      return;
+    }
+
+    const isCorrect = selected.value === q.correct;
+    if (isCorrect) score++;
+
+    // Colorier les options
+    const block = document.getElementById(`${q.id}-block`);
+    block.querySelectorAll('.quiz-option').forEach(opt => {
+      const radio = opt.querySelector('input');
+      if (radio.value === q.correct) {
+        opt.classList.add('correct-opt');
+      } else if (radio.value === selected.value && !isCorrect) {
+        opt.classList.add('wrong-opt');
+      }
+      radio.disabled = true;
+    });
+
+    // Corrigé
+    const icon = isCorrect ? '✅' : '❌';
+    const cls  = isCorrect ? 'a-correct' : 'a-wrong';
+    reviewHTML += `
+      <div class="answer-item">
+        <span class="a-icon">${icon}</span>
+        <div>
+          <div class="a-q">Q${index + 1}. ${q.question}</div>
+          <div class="a-ans ${cls}">
+            ${isCorrect
+              ? `✔ Bonne réponse : ${q.correctText}`
+              : `✘ Votre réponse : ${q.options[selected.value]}<br>✔ Réponse correcte : ${q.correctText}`}
+          </div>
+        </div>
+      </div>`;
+  });
+
+  if (!allAnswered) {
+    alert('⚠️ Veuillez répondre à toutes les questions avant de valider !');
+    return;
+  }
+
+  // Afficher résultats
+  const pct = Math.round((score / quizData.length) * 100);
+  document.getElementById('scoreText').textContent = `${score}/${quizData.length}`;
+  document.getElementById('scorePct').textContent   = `${pct}%`;
+  document.getElementById('reviewList').innerHTML   = reviewHTML;
+
+  let msg = '';
+  if (pct === 100) msg = '🏆 Parfait ! Score maximal, félicitations !';
+  else if (pct >= 75) msg = '👏 Très bien ! Vous maîtrisez bien le développement web.';
+  else if (pct >= 50) msg = '👍 Pas mal ! Continuez à vous améliorer.';
+  else msg = '📚 Il faut réviser ! N\'abandonnez pas, continuez à apprendre.';
+
+  document.getElementById('scoreMsg').textContent = msg;
+
+  const result = document.getElementById('quizResult');
+  result.style.display = 'block';
+  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // Désactiver le bouton valider
+  document.querySelector('button[onclick="validerQuiz()"]').disabled = true;
+}
+
+// ===== RECOMMENCER =====
+function recommencer() {
+  document.getElementById('quizForm').reset();
+  document.getElementById('quizResult').style.display = 'none';
+
+  quizData.forEach(q => {
+    const block = document.getElementById(`${q.id}-block`);
+    block.querySelectorAll('.quiz-option').forEach(opt => {
+      opt.classList.remove('correct-opt', 'wrong-opt');
+      opt.querySelector('input').disabled = false;
+    });
+  });
+
+  document.querySelector('button[onclick="validerQuiz()"]').disabled = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

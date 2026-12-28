@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Youssef Ben Salah  Site Web Personnel</title>
+  <style>
+    /* ============================================================
+       YOUSSEF BEN SALAH — Site Web Personnel (fichier unique)
+    ============================================================ */
+    :root {
+      --primary:      #1e3a5f;
+      --primary-dark: #132947;
+      --accent:       #3b82f6;
+      --accent-light: #60a5fa;
+      --accent2:      #0ea5e9;
+      --bg:           #f0f4f8;
+      --white:        #ffffff;
+      --text:         #1e293b;
+      --text-light:   #64748b;
+      --border:       #e2e8f0;
+      --shadow:       0 2px 10px rgba(0,0,0,0.08);
+      --shadow-lg:    0 8px 30px rgba(0,0,0,0.14);
+      --radius:       12px;
+      --tr:           all 0.3s ease;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      background: var(--primary);
+      position: sticky; top:0; z-index:1000;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+    }
+    .nav-inner {
+      max-width:1300px; margin:0 auto; padding:0 16px;
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    }
+    .nav-logo {
+      color: var(--accent-light); font-size:1.25rem; font-weight:900;
+      padding:13px 0; text-decoration:none; letter-spacing:2px; cursor:pointer;
+    }
+    .nav-links { display:flex; flex-wrap:wrap; list-style:none; }
+    .nav-links li a {
+      color:rgba(255,255,255,0.80); text-decoration:none;
+      padding:13px 10px; display:block; font-size:0.80rem; font-weight:500;
+      transition:var(--tr); border-bottom:3px solid transparent; cursor:pointer;
+    }
+    .nav-links li a:hover, .nav-links li a.active {
+      color:#fff; border-bottom-color:var(--accent-light);
+      background:rgba(255,255,255,0.07);
+    }
+
+    /* ===== PAGES ===== */
+    .page { display:none; }
+    .page.active { display:block; }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #1e40af 55%, var(--accent2) 100%);
+      color:white; padding:80px 20px 60px; text-align:center; position:relative; overflow:hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+      background:radial-gradient(circle at 30% 50%, rgba(255,255,255,0.05) 0%, transparent 60%);
+    }
+    .hero-avatar {
+      width:100px; height:100px; border-radius:50%;
+      border:4px solid rgba(255,255,255,0.35); margin:0 auto 18px;
+      background:rgba(255,255,255,0.12);
+      display:flex; align-items:center; justify-content:center; font-size:2.8rem;
+    }
+    .hero-name { font-size:2.6rem; font-weight:900; letter-spacing:4px; margin-bottom:10px; text-shadow:0 2px 10px rgba(0,0,0,0.3); }
+    .hero-title { font-size:1.05rem; opacity:.95; font-style:italic; margin-bottom:16px; }
+    .hero-coords {
+      display:inline-flex; flex-wrap:wrap; justify-content:center; align-items:center;
+      gap:4px 0; font-size:0.88rem; opacity:.88;
+      background:rgba(0,0,0,0.18); padding:9px 22px; border-radius:30px; margin-bottom:28px;
+    }
+    .hero-coords .sep { margin:0 9px; opacity:.45; }
+    .social-links { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+    .s-btn {
+      display:inline-flex; align-items:center; gap:7px;
+      padding:9px 20px; border-radius:25px; text-decoration:none;
+      font-size:0.86rem; font-weight:700; transition:var(--tr); cursor:pointer; border:none;
+    }
+    .s-btn.li  { background:#0077b5; color:white; }
+    .s-btn.gh  { background:#24292e; color:white; }
+    .s-btn.em  { background:#ea4335; color:white; }
+    .s-btn:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,0.25); }
+
+    /* ===== PAGE HEADER (inner) ===== */
+    .page-header {
+      background:linear-gradient(135deg, var(--primary-dark) 0%, #1e40af 100%);
+      color:white; padding:48px 20px; text-align:center;
+    }
+    .page-header h1 { font-size:1.9rem; font-weight:800; letter-spacing:2px; margin-bottom:7px; }
+    .page-header p  { opacity:.85; font-size:.92rem; }
+
+    /* ===== MAIN ===== */
+    main { max-width:1100px; margin:0 auto; padding:45px 20px; }
+
+    /* ===== CARDS ===== */
+    .card {
+      background:var(--white); border-radius:var(--radius);
+      box-shadow:var(--shadow); padding:30px; margin-bottom:26px;
+      transition:var(--tr);
+    }
+    .card:hover { box-shadow:var(--shadow-lg); transform:translateY(-2px); }
+    .card-title {
+      color:var(--primary); font-size:1.25rem; font-weight:700;
+      margin-bottom:18px; padding-bottom:11px;
+      border-bottom:3px solid var(--accent);
+      display:flex; align-items:center; gap:9px;
+    }
+
+    /* ===== SECTION TITLE ===== */
+    .stitle { text-align:center; margin-bottom:36px; }
+    .stitle h2 {
+      font-size:1.8rem; color:var(--primary); position:relative;
+      display:inline-block; padding-bottom:12px;
+    }
+    .stitle h2::after {
+      content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+      width:52px; height:4px;
+      background:linear-gradient(to right, var(--accent), var(--accent2));
+      border-radius:2px;
+    }
+    .stitle p { color:var(--text-light); margin-top:9px; font-size:.92rem; }
+
+    /* ===== QUICK CARDS ===== */
+    .qcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:18px; margin-top:36px; }
+    .qcard {
+      background:white; border-radius:var(--radius); padding:24px 18px;
+      text-align:center; cursor:pointer;
+      box-shadow:var(--shadow); transition:var(--tr); border-top:4px solid var(--accent);
+    }
+    .qcard:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); border-top-color:var(--accent2); }
+    .qcard .ic { font-size:2rem; margin-bottom:9px; }
+    .qcard h3 { font-size:.92rem; font-weight:700; color:var(--primary); }
+    .qcard p  { font-size:.78rem; color:var(--text-light); margin-top:5px; }
+
+    /* ===== TIMELINE ===== */
+    .timeline { position:relative; padding-left:33px; }
+    .timeline::before {
+      content:''; position:absolute; left:9px; top:0; bottom:0; width:3px;
+      background:linear-gradient(to bottom, var(--accent), var(--accent2)); border-radius:3px;
+    }
+    .tl-item { position:relative; margin-bottom:30px; }
+    .tl-item::before {
+      content:''; position:absolute; left:-27px; top:6px;
+      width:14px; height:14px; border-radius:50%;
+      background:var(--accent); border:3px solid white; box-shadow:0 0 0 2px var(--accent);
+    }
+    .tl-date  { color:var(--accent); font-weight:700; font-size:.86rem; margin-bottom:3px; text-transform:uppercase; }
+    .tl-title { font-weight:700; font-size:1rem; margin-bottom:3px; }
+    .tl-sub   { color:var(--text-light); font-size:.88rem; margin-bottom:7px; font-style:italic; }
+    .tl-desc  { font-size:.91rem; }
+    .tl-desc ul { margin-top:5px; padding-left:18px; }
+    .tl-desc ul li { margin-bottom:3px; }
+
+    /* ===== TAGS ===== */
+    .tags { display:flex; flex-wrap:wrap; gap:7px; }
+    .tag  { padding:5px 13px; border-radius:20px; font-size:.82rem; font-weight:600; color:white; }
+    .tb   { background:linear-gradient(135deg,#1e3a5f,#3b82f6); }
+    .tc   { background:linear-gradient(135deg,#0369a1,#0ea5e9); }
+    .tp   { background:linear-gradient(135deg,#5b21b6,#8b5cf6); }
+    .tg   { background:linear-gradient(135deg,#065f46,#10b981); }
+    .to   { background:linear-gradient(135deg,#92400e,#f59e0b); }
+
+    /* ===== SKILL BARS ===== */
+    .sbar { margin-bottom:14px; }
+    .sbar-label { display:flex; justify-content:space-between; margin-bottom:4px; font-size:.88rem; font-weight:600; }
+    .sbar-track { background:var(--border); border-radius:10px; height:9px; overflow:hidden; }
+    .sbar-fill  { height:100%; border-radius:10px; background:linear-gradient(to right,var(--accent),var(--accent2)); }
+
+    /* ===== GRIDS ===== */
+    .g2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(285px,1fr)); gap:22px; }
+    .g3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; }
+
+    /* ===== INFO ROWS ===== */
+    .irow { display:flex; align-items:flex-start; gap:11px; padding:9px 0; border-bottom:1px solid var(--border); font-size:.91rem; }
+    .irow:last-child { border-bottom:none; }
+    .irow .iico { font-size:1.15rem; flex-shrink:0; }
+    .irow .ilbl { font-weight:700; min-width:100px; color:var(--primary); }
+
+    /* ===== BADGE ===== */
+    .badge {
+      display:inline-block; padding:2px 9px; border-radius:12px; font-size:.72rem;
+      font-weight:700; background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:white; margin-left:7px; vertical-align:middle;
+    }
+
+    /* ===== PROJECT CARD ===== */
+    .pcard { background:white; border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; transition:var(--tr); }
+    .pcard:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+    .pcard-head { background:linear-gradient(135deg,var(--primary),var(--accent)); color:white; padding:18px 22px; }
+    .pcard-head h3 { font-size:1.05rem; margin-bottom:3px; }
+    .pcard-head p  { opacity:.85; font-size:.82rem; }
+    .pcard-body { padding:18px 22px; }
+
+    /* ===== LANG CARDS ===== */
+    .lang-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; }
+    .lang-card { text-align:center; background:var(--bg); border-radius:var(--radius); padding:18px 12px; border:2px solid var(--border); }
+    .lang-flag { font-size:1.9rem; margin-bottom:7px; }
+    .lang-name { font-weight:700; color:var(--primary); font-size:.92rem; }
+    .lang-lvl  { color:var(--text-light); font-size:.80rem; margin-top:3px; }
+
+    /* ===== CONTACT FORM ===== */
+    .fgroup { margin-bottom:18px; }
+    .fgroup label { display:block; font-weight:600; margin-bottom:6px; font-size:.88rem; }
+    .fgroup input, .fgroup textarea, .fgroup select {
+      width:100%; padding:11px 15px; border:2px solid var(--border); border-radius:8px;
+      font-size:.93rem; font-family:inherit; transition:var(--tr); background:var(--bg); color:var(--text);
+    }
+    .fgroup input:focus, .fgroup textarea:focus, .fgroup select:focus {
+      outline:none; border-color:var(--accent); background:white;
+      box-shadow:0 0 0 3px rgba(59,130,246,.1);
+    }
+    .fgroup textarea { min-height:120px; resize:vertical; }
+    .btn {
+      display:inline-flex; align-items:center; gap:7px;
+      padding:12px 28px; border:none; border-radius:8px;
+      font-size:.93rem; font-weight:700; cursor:pointer; transition:var(--tr);
+    }
+    .btn-p { background:linear-gradient(135deg,var(--primary),var(--accent)); color:white; }
+    .btn-p:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(59,130,246,.4); }
+    .fsuccess {
+      display:none; background:#dcfce7; border:2px solid #16a34a;
+      border-radius:8px; padding:14px; color:#15803d; font-weight:600; margin-top:14px;
+    }
+
+    /* ===== QUIZ ===== */
+    .quiz-header {
+      text-align:center; background:linear-gradient(135deg,var(--primary),var(--accent));
+      color:white; border-radius:var(--radius); padding:28px; margin-bottom:28px;
+    }
+    .quiz-header h2 { font-size:1.4rem; margin-bottom:7px; }
+    .qq {
+      background:white; border-radius:var(--radius); padding:22px;
+      margin-bottom:16px; border-left:5px solid var(--accent); box-shadow:var(--shadow);
+    }
+    .q-num  { color:var(--accent); font-weight:800; font-size:.82rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:7px; }
+    .q-text { font-weight:700; font-size:.97rem; margin-bottom:14px; }
+    .qopt {
+      display:flex; align-items:center; gap:9px; padding:9px 12px;
+      border-radius:7px; margin-bottom:7px; cursor:pointer; transition:var(--tr); border:2px solid transparent;
+    }
+    .qopt:hover { background:var(--bg); border-color:var(--border); }
+    .qopt input { cursor:pointer; accent-color:var(--accent); }
+    .qopt label { cursor:pointer; font-size:.91rem; }
+    .qopt.c-ok   { background:#dcfce7; border-color:#16a34a; }
+    .qopt.c-err  { background:#fee2e2; border-color:#dc2626; }
+
+    /* RESULT */
+    .quiz-res {
+      display:none; background:white; border-radius:var(--radius);
+      padding:32px; margin-top:22px; text-align:center; box-shadow:var(--shadow-lg);
+    }
+    .quiz-res h2 { color:var(--primary); font-size:1.4rem; margin-bottom:8px; }
+    .score-circ {
+      width:120px; height:120px; border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),var(--accent2)); color:white;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      margin:18px auto; font-size:1.9rem; font-weight:900;
+      box-shadow:0 10px 30px rgba(59,130,246,.3);
+    }
+    .score-circ small { font-size:.75rem; font-weight:500; opacity:.85; }
+    .review-list { text-align:left; margin-top:22px; border-top:2px solid var(--border); padding-top:18px; }
+    .review-list h3 { color:var(--primary); margin-bottom:13px; }
+    .a-item { display:flex; align-items:flex-start; gap:9px; padding:9px 0; border-bottom:1px solid var(--border); font-size:.88rem; }
+    .a-q    { font-weight:700; }
+    .a-ans  { color:var(--text-light); font-size:.83rem; }
+    .a-ok   { color:#16a34a; }
+    .a-err  { color:#dc2626; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background:var(--primary-dark); color:rgba(255,255,255,.75);
+      text-align:center; padding:26px 20px; margin-top:55px; font-size:.86rem;
+    }
+    footer strong { color:var(--accent-light); }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:768px){
+      .hero-name { font-size:1.9rem; letter-spacing:2px; }
+      .nav-links li a { padding:9px 7px; font-size:.74rem; }
+      main { padding:28px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo" onclick="showPage('accueil')">YBS</span>
+    <ul class="nav-links">
+      <li><a id="nav-accueil"        class="active"  onclick="showPage('accueil')">🏠 Accueil</a></li>
+      <li><a id="nav-formation"               onclick="showPage('formation')">🎓 Formation</a></li>
+      <li><a id="nav-competences"             onclick="showPage('competences')">💻 Compétences</a></li>
+      <li><a id="nav-stages"                  onclick="showPage('stages')">💼 Stages</a></li>
+      <li><a id="nav-manifestations"          onclick="showPage('manifestations')">🔬 Manifestations</a></li>
+      <li><a id="nav-matieres"               onclick="showPage('matieres')">📚 Matières</a></li>
+      <li><a id="nav-passions"               onclick="showPage('passions')">⭐ Passions</a></li>
+      <li><a id="nav-quiz"                   onclick="showPage('quiz')">🧩 Quiz</a></li>
+      <li><a id="nav-contact"               onclick="showPage('contact')">📧 Contact</a></li>
+      <li><a id="nav-modalites"             onclick="showPage('modalites')">📋 Modalités</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================================================================
+     PAGE 1 — ACCUEIL
+================================================================ -->
+<div id="page-accueil" class="page active">
+
+  <section class="hero">
+    <div class="hero-avatar">👨‍💻</div>
+    <h1 class="hero-name">YOUSSEF BEN SALAH</h1>
+    <p class="hero-title">Étudiant ingénieur en Génie Informatique | Développement logiciel</p>
+
+    <!-- COORDONNÉES (format identique au CV) -->
+    <div class="hero-coords">
+      <span>📍 Tunisie</span>
+      <span class="sep">|</span>
+      <span>📞 Téléphone : [À compléter]</span>
+      <span class="sep">|</span>
+      <span>✉️ E-mail : [À compléter]</span>
+      <span class="sep">|</span>
+      <span>💼 LinkedIn : [À compléter]</span>
+      <span class="sep">|</span>
+      <span>🐙 GitHub : [À compléter]</span>
+    </div>
+
+    <div class="social-links">
+      <a href="#" class="s-btn li">💼 LinkedIn</a>
+      <a href="#" class="s-btn gh">🐙 GitHub</a>
+      <span class="s-btn em" onclick="showPage('contact')">✉️ Me contacter</span>
+    </div>
+  </section>
+
+  <main>
+    <div class="card">
+      <h2 class="card-title">👤 Profil</h2>
+      <p>Étudiant en première année du cycle ingénieur en Génie Informatique à l'<strong>Institut International de Technologie (IIT)</strong>,
+      titulaire d'une <strong>Licence Appliquée en Informatique de Gestion</strong> obtenue avec la mention <strong>Très Bien</strong>.
+      Intéressé par le développement logiciel, les applications web et mobiles, les systèmes d'information et l'intelligence artificielle.
+      Esprit d'analyse, capacité d'apprentissage rapide et goût pour la résolution de problèmes.</p>
+    </div>
+
+    <div class="stitle"><h2>Explorer mon site</h2><p>Découvrez mon parcours, mes compétences et mes réalisations</p></div>
+
+    <div class="qcards">
+      <div class="qcard" onclick="showPage('formation')"><div class="ic">🎓</div><h3>Formation</h3><p>IIT — ESC Sfax</p></div>
+      <div class="qcard" onclick="showPage('competences')"><div class="ic">💻</div><h3>Compétences</h3><p>Python, JS, React, MERN…</p></div>
+      <div class="qcard" onclick="showPage('stages')"><div class="ic">💼</div><h3>Stages</h3><p>MMT, Enactus ESC Sfax</p></div>
+      <div class="qcard" onclick="showPage('manifestations')"><div class="ic">🔬</div><h3>Manifestations</h3><p>Certifications & événements</p></div>
+      <div class="qcard" onclick="showPage('matieres')"><div class="ic">📚</div><h3>Matières & Projets</h3><p>StockCom, Équilibre Médical</p></div>
+      <div class="qcard" onclick="showPage('passions')"><div class="ic">⭐</div><h3>Passions</h3><p>Langues, sports, qualités</p></div>
+      <div class="qcard" onclick="showPage('quiz')"><div class="ic">🧩</div><h3>Quiz</h3><p>Testez vos connaissances</p></div>
+      <div class="qcard" onclick="showPage('contact')"><div class="ic">📧</div><h3>Contact</h3><p>Envoyez-moi un message</p></div>
+    </div>
+  </main>
+</div>
+
+<!-- ================================================================
+     PAGE 2 — FORMATION
+================================================================ -->
+<div id="page-formation" class="page">
+  <div class="page-header"><h1>🎓 Parcours Académique</h1><p>Youssef Ben Salah — Institut International de Technologie</p></div>
+  <main>
+    <div class="stitle"><h2>Ma Formation</h2><p>Un parcours orienté vers l'ingénierie informatique et le développement logiciel</p></div>
+
+    <div class="card">
+      <h2 class="card-title">🗓️ Cursus académique</h2>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date">2026 — En cours</div>
+          <div class="tl-title">Institut International de Technologie (IIT)</div>
+          <div class="tl-sub">Cycle ingénieur en Génie Informatique</div>
+          <div class="tl-desc">
+            Formation d'ingénieur couvrant le développement logiciel, l'architecture des systèmes, les réseaux et les technologies web et mobiles avancées.
+            <br><br>
+            <div class="tags">
+              <span class="tag tb">Génie Informatique</span>
+              <span class="tag tc">Développement logiciel</span>
+              <span class="tag tp">IA & Systèmes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2023 — 2026</div>
+          <div class="tl-title">École Supérieure de Commerce de Sfax (ESC Sfax)</div>
+          <div class="tl-sub">Licence Appliquée en Informatique de Gestion — Mention <strong>Très Bien</strong></div>
+          <div class="tl-desc">
+            Formation pluridisciplinaire combinant informatique et gestion.
+            <ul>
+              <li>🏆 Mention : <strong>Très Bien</strong></li>
+              <li>📋 Projet de Fin d'Études : <strong>17/20</strong></li>
+            </ul>
+            <br>
+            <div class="tags">
+              <span class="tag tg">Licence Informatique</span>
+              <span class="tag tb">Gestion SI</span>
+              <span class="tag to">Mention Très Bien</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card" style="border-top:4px solid #3b82f6;">
+        <h2 class="card-title">🏛️ IIT</h2>
+        <div class="irow"><span class="iico">📐</span><span class="ilbl">Diplôme</span><span>Cycle Ingénieur</span></div>
+        <div class="irow"><span class="iico">🖥️</span><span class="ilbl">Spécialité</span><span>Génie Informatique</span></div>
+        <div class="irow"><span class="iico">🗓️</span><span class="ilbl">Période</span><span>2026 — En cours</span></div>
+        <div class="irow"><span class="iico">📍</span><span class="ilbl">Lieu</span><span>Tunisie</span></div>
+      </div>
+      <div class="card" style="border-top:4px solid #10b981;">
+        <h2 class="card-title">🏛️ ESC Sfax</h2>
+        <div class="irow"><span class="iico">📐</span><span class="ilbl">Diplôme</span><span>Licence Appliquée</span></div>
+        <div class="irow"><span class="iico">🖥️</span><span class="ilbl">Spécialité</span><span>Informatique de Gestion</span></div>
+        <div class="irow"><span class="iico">🗓️</span><span class="ilbl">Période</span><span>2023 — 2026</span></div>
+        <div class="irow"><span class="iico">🏆</span><span class="ilbl">Mention</span><span style="color:#16a34a;font-weight:700;">Très Bien</span></div>
+        <div class="irow"><span class="iico">📋</span><span class="ilbl">PFE</span><span><strong>17/20</strong></span></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================================================================
+     PAGE 3 — COMPÉTENCES
+================================================================ -->
+<div id="page-competences" class="page">
+  <div class="page-header"><h1>💻 Compétences Informatiques</h1><p>Langages, frameworks, outils et technologies maîtrisés</p></div>
+  <main>
+    <div class="card">
+      <h2 class="card-title">🖥️ Langages de Programmation</h2>
+      <div class="g2">
+        <div>
+          <div class="sbar"><div class="sbar-label"><span>Python 🐍</span></div><div class="sbar-track"><div class="sbar-fill" style="width:80%"></div></div></div>
+          <div class="sbar"><div class="sbar-label"><span>JavaScript ⚡</span></div><div class="sbar-track"><div class="sbar-fill" style="width:75%"></div></div></div>
+          <div class="sbar"><div class="sbar-label"><span>C ⚙️</span></div><div class="sbar-track"><div class="sbar-fill" style="width:65%"></div></div></div>
+        </div>
+        <div>
+          <div class="sbar"><div class="sbar-label"><span>HTML & CSS 🌐</span></div><div class="sbar-track"><div class="sbar-fill" style="width:85%"></div></div></div>
+          <div class="sbar"><div class="sbar-label"><span>Dart / Flutter 📱</span></div><div class="sbar-track"><div class="sbar-fill" style="width:60%"></div></div></div>
+          <div class="sbar"><div class="sbar-label"><span>SQL 🗄️</span></div><div class="sbar-track"><div class="sbar-fill" style="width:70%"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <h2 class="card-title">🌐 Développement Web</h2>
+        <p style="font-weight:700;color:var(--accent);font-size:.85rem;margin-bottom:7px;">FRONTEND</p>
+        <div class="tags" style="margin-bottom:14px;"><span class="tag tc">HTML5</span><span class="tag tc">CSS3</span><span class="tag tc">React.js</span><span class="tag tc">JavaScript</span></div>
+        <p style="font-weight:700;color:var(--accent);font-size:.85rem;margin-bottom:7px;">BACKEND</p>
+        <div class="tags" style="margin-bottom:14px;"><span class="tag tb">Node.js</span><span class="tag tb">Express.js</span><span class="tag tb">API REST</span></div>
+        <p style="font-weight:700;color:var(--accent);font-size:.85rem;margin-bottom:7px;">STACK</p>
+        <div class="tags"><span class="tag tp">MERN Stack</span><span class="tag tp">MVC</span></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">📱 Mobile & BDD & Outils</h2>
+        <p style="font-weight:700;color:var(--accent);font-size:.85rem;margin-bottom:7px;">MOBILE</p>
+        <div class="tags" style="margin-bottom:14px;"><span class="tag tc">Flutter</span><span class="tag tc">Dart</span></div>
+        <p style="font-weight:700;color:var(--accent);font-size:.85rem;margin-bottom:7px;">BASES DE DONNÉES</p>
+        <div class="tags" style="margin-bottom:14px;"><span class="tag tb">SQL</span><span class="tag tg">MongoDB</span></div>
+        <p style="font-weight:700;color:var(--accent);font-size:.85rem;margin-bottom:7px;">OUTILS</p>
+        <div class="tags"><span class="tag to">Git</span><span class="tag to">GitHub</span><span class="tag tb">VS Code</span><span class="tag tb">Android Studio</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🧠 Conception & Technologies Avancées</h2>
+      <div class="g3">
+        <div><p style="font-weight:700;color:var(--accent);margin-bottom:8px;font-size:.85rem;">ARCHITECTURE</p><div class="tags"><span class="tag tp">API REST</span><span class="tag tp">MVC</span><span class="tag tp">MERN</span></div></div>
+        <div><p style="font-weight:700;color:var(--accent);margin-bottom:8px;font-size:.85rem;">MODÉLISATION</p><div class="tags"><span class="tag tb">UML</span><span class="tag tb">Méthodes Agiles</span></div></div>
+        <div><p style="font-weight:700;color:var(--accent);margin-bottom:8px;font-size:.85rem;">INTELLIGENCE ARTIFICIELLE</p><div class="tags"><span class="tag tc">LLM</span><span class="tag tc">RAG</span><span class="tag tc">API d'IA</span></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================================================================
+     PAGE 4 — STAGES & EXPÉRIENCES
+================================================================ -->
+<div id="page-stages" class="page">
+  <div class="page-header"><h1>💼 Stages & Expériences</h1><p>Expériences associatives, leadership et formations professionnelles</p></div>
+  <main>
+    <div class="card">
+      <h2 class="card-title">🤖 MetaMindTechnology (MMT)</h2>
+      <p style="color:var(--text-light);font-size:.88rem;margin-bottom:18px;"><strong>Période :</strong> Février — Octobre 2025</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">Février 2025</div>
+          <div class="tl-title">Formation en Développement Web</div>
+          <div class="tl-desc">Formation intensive en développement web (HTML & CSS). Acquisition des bases pour la création de sites web structurés.<br><br><div class="tags"><span class="tag tb">HTML</span><span class="tag tb">CSS</span><span class="tag tc">Développement Web</span></div></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Septembre 2025</div>
+          <div class="tl-title">Vice-Président Communication <span class="badge">Leadership</span></div>
+          <div class="tl-desc">
+            <ul><li>Coordination des activités de communication du club</li><li>Promotion des événements et initiatives du club</li><li>Gestion des réseaux sociaux et supports de communication</li></ul>
+            <br><div class="tags"><span class="tag tp">Leadership</span><span class="tag tp">Communication</span><span class="tag tp">Management</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Octobre 2025</div>
+          <div class="tl-title">Formation en Intelligence Artificielle</div>
+          <div class="tl-desc">Introduction aux concepts fondamentaux de l'IA, du Machine Learning et des modèles de langage.<br><br><div class="tags"><span class="tag tc">Intelligence Artificielle</span><span class="tag tc">Machine Learning</span><span class="tag tc">LLM</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🌍 Enactus ESC Sfax</h2>
+      <p style="color:var(--text-light);font-size:.88rem;margin-bottom:18px;"><strong>Période :</strong> Novembre 2023 — Mars 2024</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">Novembre 2023</div>
+          <div class="tl-title">Speaker — Compétition Entrepreneuriale <span class="badge">Speaker</span></div>
+          <div class="tl-desc">Prise de parole lors d'une compétition de projets entrepreneuriaux. Présentation d'un projet devant jury et public.<br><br><div class="tags"><span class="tag to">Public Speaking</span><span class="tag to">Entrepreneuriat</span><span class="tag to">Pitch</span></div></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">17 — 24 Mars 2024</div>
+          <div class="tl-title">Direction d'équipe — Actions Caritatives <span class="badge">Leadership</span></div>
+          <div class="tl-desc">
+            <ul><li>Organisation et coordination de l'équipe</li><li>Planification et exécution des actions caritatives</li><li>Développement du sens de la responsabilité sociale</li></ul>
+            <br><div class="tags"><span class="tag tg">Leadership</span><span class="tag tg">Travail d'équipe</span><span class="tag tg">RSE</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================================================================
+     PAGE 5 — MANIFESTATIONS
+================================================================ -->
+<div id="page-manifestations" class="page">
+  <div class="page-header"><h1>🔬 Manifestations Scientifiques</h1><p>Événements, journées de formation et conférences</p></div>
+  <main>
+    <div class="card">
+      <h2 class="card-title">🤖 Formations MetaMindTechnology</h2>
+      <div class="g2">
+        <div style="background:var(--bg);border-radius:10px;padding:20px;border-left:4px solid #3b82f6;">
+          <div style="font-size:1.6rem;margin-bottom:9px;">🌐</div>
+          <h3 style="color:var(--primary);margin-bottom:7px;">Formation Développement Web</h3>
+          <p style="color:var(--text-light);font-size:.82rem;margin-bottom:9px;">📅 Février 2025</p>
+          <p style="font-size:.88rem;">Formation intensive HTML & CSS pour la création de pages web modernes.</p>
+          <div class="tags" style="margin-top:10px;"><span class="tag tb">HTML</span><span class="tag tb">CSS</span></div>
+        </div>
+        <div style="background:var(--bg);border-radius:10px;padding:20px;border-left:4px solid #8b5cf6;">
+          <div style="font-size:1.6rem;margin-bottom:9px;">🧠</div>
+          <h3 style="color:var(--primary);margin-bottom:7px;">Formation Intelligence Artificielle</h3>
+          <p style="color:var(--text-light);font-size:.82rem;margin-bottom:9px;">📅 Octobre 2025</p>
+          <p style="font-size:.88rem;">Introduction à l'IA, Machine Learning et modèles de langage (LLM).</p>
+          <div class="tags" style="margin-top:10px;"><span class="tag tp">IA</span><span class="tag tp">LLM</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">📜 Certifications & Formations Complémentaires</h2>
+      <div class="g2">
+        <div>
+          <div class="irow"><span class="iico">🐍</span><div><div style="font-weight:700;">Python 102: Beginner's Power-Up</div><div style="color:var(--text-light);font-size:.82rem;">365 Data Science</div></div></div>
+          <div class="irow"><span class="iico">💡</span><div><div style="font-weight:700;">Formation MORAINE</div><div style="color:var(--text-light);font-size:.82rem;">Recherche d'idées nouvelles pour entreprendre</div></div></div>
+          <div class="irow"><span class="iico">📊</span><div><div style="font-weight:700;">BMC Training</div><div style="color:var(--text-light);font-size:.82rem;">Business Model Canvas</div></div></div>
+          <div class="irow"><span class="iico">🎤</span><div><div style="font-weight:700;">Public Speaking</div><div style="color:var(--text-light);font-size:.82rem;">Prise de parole en public</div></div></div>
+          <div class="irow"><span class="iico">💻</span><div><div style="font-weight:700;">Freelancing en ligne</div><div style="color:var(--text-light);font-size:.82rem;">Formation travail freelance</div></div></div>
+        </div>
+        <div>
+          <div class="irow"><span class="iico">🌱</span><div><div style="font-weight:700;">Développement Durable</div><div style="color:var(--text-light);font-size:.82rem;">Formation environnementale</div></div></div>
+          <div class="irow"><span class="iico">🧘</span><div><div style="font-weight:700;">Développement Personnel</div><div style="color:var(--text-light);font-size:.82rem;">Formation au développement de soi</div></div></div>
+          <div class="irow"><span class="iico">🚑</span><div><div style="font-weight:700;">Premiers Secours</div><div style="color:var(--text-light);font-size:.82rem;">Croissant-Rouge Tunisien</div></div></div>
+          <div class="irow"><span class="iico">🏆</span><div><div style="font-weight:700;">Compétition Entrepreneuriale</div><div style="color:var(--text-light);font-size:.82rem;">Enactus ESC Sfax — Novembre 2023</div></div></div>
+          <div class="irow"><span class="iico">🚀</span><div><div style="font-weight:700;">Conférence Entrepreneuriat</div><div style="color:var(--text-light);font-size:.82rem;">Tunivisions ESC Sfax</div></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================================================================
+     PAGE 6 — MATIÈRES & PROJETS
+================================================================ -->
+<div id="page-matieres" class="page">
+  <div class="page-header"><h1>📚 Matières Étudiées & Projets</h1><p>Cours suivis et réalisations académiques</p></div>
+  <main>
+    <div class="stitle"><h2>Projets Réalisés</h2><p>Applications développées durant ma formation</p></div>
+    <div class="g2">
+      <div class="pcard">
+        <div class="pcard-head"><h3>🛒 StockCom — CRM/ERP</h3><p>Architecture MERN · API REST · Intelligence Artificielle</p></div>
+        <div class="pcard-body">
+          <p style="font-size:.90rem;margin-bottom:14px;">Solution de gestion commerciale et de stock avec architecture <strong>MERN</strong> et <strong>API REST</strong>, intégrant des fonctionnalités d'IA.</p>
+          <ul style="font-size:.86rem;padding-left:17px;margin-bottom:14px;line-height:2;">
+            <li>Gestion des utilisateurs et des rôles</li>
+            <li>Devis, commandes, livraisons</li>
+            <li>Facturation automatisée</li>
+            <li>Intégration fonctionnalités IA</li>
+          </ul>
+          <div class="tags"><span class="tag tg">MongoDB</span><span class="tag tb">Express.js</span><span class="tag tc">React.js</span><span class="tag tg">Node.js</span><span class="tag tp">IA</span></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-head" style="background:linear-gradient(135deg,#065f46,#10b981);"><h3>⚕️ Équilibre Médical — Mobile</h3><p>Flutter · Dart · Services REST</p></div>
+        <div class="pcard-body">
+          <p style="font-size:.90rem;margin-bottom:14px;">Application mobile <strong>Flutter</strong> dédiée à la gestion de la santé et du bien-être.</p>
+          <ul style="font-size:.86rem;padding-left:17px;margin-bottom:14px;line-height:2;">
+            <li>Conception d'interfaces UI/UX</li>
+            <li>Intégration de services REST</li>
+            <li>Gestion du catalogue</li>
+            <li>Gestion du panier</li>
+          </ul>
+          <div class="tags"><span class="tag tg">Flutter</span><span class="tag tg">Dart</span><span class="tag tc">API REST</span><span class="tag tc">UI/UX</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stitle" style="margin-top:46px;"><h2>Matières Étudiées</h2><p>Cours suivis à l'IIT et à l'ESC Sfax</p></div>
+    <div class="g2">
+      <div class="card">
+        <h2 class="card-title">🏛️ IIT — Génie Informatique</h2>
+        <div class="irow"><span class="iico">🌐</span><div><strong>Programmation Web I & II</strong><br><span style="font-size:.83rem;color:var(--text-light);">HTML, CSS, JavaScript</span></div></div>
+        <div class="irow"><span class="iico">🗄️</span><div><strong>Bases de Données Avancées</strong><br><span style="font-size:.83rem;color:var(--text-light);">SQL, MongoDB, optimisation</span></div></div>
+        <div class="irow"><span class="iico">📐</span><div><strong>Architecture des Systèmes</strong><br><span style="font-size:.83rem;color:var(--text-light);">Conception et modélisation UML</span></div></div>
+        <div class="irow"><span class="iico">🔗</span><div><strong>Réseaux Informatiques</strong><br><span style="font-size:.83rem;color:var(--text-light);">Protocoles, architecture réseau</span></div></div>
+        <div class="irow"><span class="iico">📱</span><div><strong>Développement Mobile</strong><br><span style="font-size:.83rem;color:var(--text-light);">Flutter, Android</span></div></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">🏛️ ESC Sfax — Info. de Gestion</h2>
+        <div class="irow"><span class="iico">🐍</span><div><strong>Programmation Python</strong><br><span style="font-size:.83rem;color:var(--text-light);">Scripts, traitement de données</span></div></div>
+        <div class="irow"><span class="iico">⚙️</span><div><strong>Programmation C</strong><br><span style="font-size:.83rem;color:var(--text-light);">Pointeurs, mémoire, structures</span></div></div>
+        <div class="irow"><span class="iico">🗄️</span><div><strong>Bases de Données</strong><br><span style="font-size:.83rem;color:var(--text-light);">SQL, conception de schémas</span></div></div>
+        <div class="irow"><span class="iico">📊</span><div><strong>Systèmes d'Information</strong><br><span style="font-size:.83rem;color:var(--text-light);">Modélisation UML, MVC</span></div></div>
+        <div class="irow"><span class="iico">📈</span><div><strong>Gestion de Projet</strong><br><span style="font-size:.83rem;color:var(--text-light);">Méthodes Agiles, Scrum</span></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================================================================
+     PAGE 7 — PASSIONS
+================================================================ -->
+<div id="page-passions" class="page">
+  <div class="page-header"><h1>⭐ Passions & Personnalité</h1><p>Qui je suis au-delà du code</p></div>
+  <main>
+    <div class="stitle"><h2>Mes Qualités</h2><p>Les valeurs et traits de caractère qui me définissent</p></div>
+    <div class="g3" style="margin-bottom:36px;">
+      <div style="text-align:center;background:white;border-radius:var(--radius);padding:26px 16px;box-shadow:var(--shadow);">
+        <div style="font-size:2.2rem;margin-bottom:10px;">🧠</div><h3 style="color:var(--primary);margin-bottom:7px;">Esprit Analytique</h3>
+        <p style="font-size:.85rem;color:var(--text-light);">Analyse des problèmes complexes et solutions structurées.</p>
+      </div>
+      <div style="text-align:center;background:white;border-radius:var(--radius);padding:26px 16px;box-shadow:var(--shadow);">
+        <div style="font-size:2.2rem;margin-bottom:10px;">⚡</div><h3 style="color:var(--primary);margin-bottom:7px;">Apprentissage Rapide</h3>
+        <p style="font-size:.85rem;color:var(--text-light);">Assimilation rapide de nouvelles technologies.</p>
+      </div>
+      <div style="text-align:center;background:white;border-radius:var(--radius);padding:26px 16px;box-shadow:var(--shadow);">
+        <div style="font-size:2.2rem;margin-bottom:10px;">🎯</div><h3 style="color:var(--primary);margin-bottom:7px;">Autonomie</h3>
+        <p style="font-size:.85rem;color:var(--text-light);">Travail indépendant et gestion de projets personnels.</p>
+      </div>
+      <div style="text-align:center;background:white;border-radius:var(--radius);padding:26px 16px;box-shadow:var(--shadow);">
+        <div style="font-size:2.2rem;margin-bottom:10px;">👥</div><h3 style="color:var(--primary);margin-bottom:7px;">Travail en Équipe</h3>
+        <p style="font-size:.85rem;color:var(--text-light);">Collaboration et leadership associatif.</p>
+      </div>
+      <div style="text-align:center;background:white;border-radius:var(--radius);padding:26px 16px;box-shadow:var(--shadow);">
+        <div style="font-size:2.2rem;margin-bottom:10px;">🗣️</div><h3 style="color:var(--primary);margin-bottom:7px;">Communication</h3>
+        <p style="font-size:.85rem;color:var(--text-light);">VP Communication MMT, Speaker Enactus.</p>
+      </div>
+      <div style="text-align:center;background:white;border-radius:var(--radius);padding:26px 16px;box-shadow:var(--shadow);">
+        <div style="font-size:2.2rem;margin-bottom:10px;">🔧</div><h3 style="color:var(--primary);margin-bottom:7px;">Résolution de Problèmes</h3>
+        <p style="font-size:.85rem;color:var(--text-light);">Approche méthodique et créative.</p>
+      </div>
+    </div>
+
+    <div class="stitle"><h2>Langues</h2></div>
+    <div class="card">
+      <div class="lang-grid">
+        <div class="lang-card"><div class="lang-flag">🇹🇳</div><div class="lang-name">Arabe</div><div class="lang-lvl">Langue maternelle</div><div style="margin-top:9px;"><div class="sbar-track"><div class="sbar-fill" style="width:100%"></div></div></div></div>
+        <div class="lang-card"><div class="lang-flag">🇫🇷</div><div class="lang-name">Français</div><div class="lang-lvl">Bon niveau</div><div style="margin-top:9px;"><div class="sbar-track"><div class="sbar-fill" style="width:80%"></div></div></div></div>
+        <div class="lang-card"><div class="lang-flag">🇬🇧</div><div class="lang-name">Anglais</div><div class="lang-lvl">Niveau intermédiaire</div><div style="margin-top:9px;"><div class="sbar-track"><div class="sbar-fill" style="width:55%"></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="stitle" style="margin-top:40px;"><h2>Centres d'Intérêt</h2></div>
+    <div class="g2">
+      <div class="card">
+        <h2 class="card-title">💡 Passions Tech</h2>
+        <div class="irow"><span class="iico">🤖</span><div><strong>Intelligence Artificielle</strong><p style="font-size:.83rem;color:var(--text-light);">LLM, RAG, API d'IA</p></div></div>
+        <div class="irow"><span class="iico">🌐</span><div><strong>Développement Web & Mobile</strong><p style="font-size:.83rem;color:var(--text-light);">React, Flutter, MERN</p></div></div>
+        <div class="irow"><span class="iico">🚀</span><div><strong>Entrepreneuriat Tech</strong><p style="font-size:.83rem;color:var(--text-light);">Startups, freelancing, projets innovants</p></div></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">⚽ Sports & Loisirs</h2>
+        <div class="irow"><span class="iico">⚽</span><div><strong>Football</strong><p style="font-size:.83rem;color:var(--text-light);">Esprit d'équipe et fair-play</p></div></div>
+        <div class="irow"><span class="iico">🏃</span><div><strong>Course à pied</strong><p style="font-size:.83rem;color:var(--text-light);">Discipline et dépassement de soi</p></div></div>
+        <div class="irow"><span class="iico">📚</span><div><strong>Lecture</strong><p style="font-size:.83rem;color:var(--text-light);">Développement personnel & technologie</p></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================================================================
+     PAGE 8 — QUIZ
+================================================================ -->
+<div id="page-quiz" class="page">
+  <div class="page-header"><h1>🧩 Quiz — Programmation Web</h1><p>Testez vos connaissances en HTML, CSS et JavaScript !</p></div>
+  <main>
+    <div class="quiz-header">
+      <h2>🌐 Quiz : Développement Web</h2>
+      <p>12 questions · Thème : HTML, CSS & JavaScript · Répondez à toutes les questions puis validez</p>
+    </div>
+
+    <form id="quizForm">
+
+      <div class="qq" id="b1"><div class="q-num">Question 1 / 12</div><div class="q-text">Que signifie l'acronyme HTML ?</div>
+        <div class="qopt"><input type="radio" name="q1" value="a" id="q1a"><label for="q1a">HyperText Machine Language</label></div>
+        <div class="qopt"><input type="radio" name="q1" value="b" id="q1b"><label for="q1b">HyperText Markup Language</label></div>
+        <div class="qopt"><input type="radio" name="q1" value="c" id="q1c"><label for="q1c">HyperText Modern Language</label></div>
+        <div class="qopt"><input type="radio" name="q1" value="d" id="q1d"><label for="q1d">HighText Markup Language</label></div>
+      </div>
+
+      <div class="qq" id="b2"><div class="q-num">Question 2 / 12</div><div class="q-text">Quelle balise HTML crée un titre de niveau 1 ?</div>
+        <div class="qopt"><input type="radio" name="q2" value="a" id="q2a"><label for="q2a">&lt;title&gt;</label></div>
+        <div class="qopt"><input type="radio" name="q2" value="b" id="q2b"><label for="q2b">&lt;h1&gt;</label></div>
+        <div class="qopt"><input type="radio" name="q2" value="c" id="q2c"><label for="q2c">&lt;header&gt;</label></div>
+        <div class="qopt"><input type="radio" name="q2" value="d" id="q2d"><label for="q2d">&lt;h6&gt;</label></div>
+      </div>
+
+      <div class="qq" id="b3"><div class="q-num">Question 3 / 12</div><div class="q-text">Que signifie CSS ?</div>
+        <div class="qopt"><input type="radio" name="q3" value="a" id="q3a"><label for="q3a">Computer Style Sheets</label></div>
+        <div class="qopt"><input type="radio" name="q3" value="b" id="q3b"><label for="q3b">Creative Style System</label></div>
+        <div class="qopt"><input type="radio" name="q3" value="c" id="q3c"><label for="q3c">Cascading Style Sheets</label></div>
+        <div class="qopt"><input type="radio" name="q3" value="d" id="q3d"><label for="q3d">Colorful Style Sheets</label></div>
+      </div>
+
+      <div class="qq" id="b4"><div class="q-num">Question 4 / 12</div><div class="q-text">Quelle propriété CSS change la couleur du texte ?</div>
+        <div class="qopt"><input type="radio" name="q4" value="a" id="q4a"><label for="q4a">color</label></div>
+        <div class="qopt"><input type="radio" name="q4" value="b" id="q4b"><label for="q4b">text-color</label></div>
+        <div class="qopt"><input type="radio" name="q4" value="c" id="q4c"><label for="q4c">font-color</label></div>
+        <div class="qopt"><input type="radio" name="q4" value="d" id="q4d"><label for="q4d">foreground-color</label></div>
+      </div>
+
+      <div class="qq" id="b5"><div class="q-num">Question 5 / 12</div><div class="q-text">Quelle balise HTML crée un lien hypertexte ?</div>
+        <div class="qopt"><input type="radio" name="q5" value="a" id="q5a"><label for="q5a">&lt;link&gt;</label></div>
+        <div class="qopt"><input type="radio" name="q5" value="b" id="q5b"><label for="q5b">&lt;href&gt;</label></div>
+        <div class="qopt"><input type="radio" name="q5" value="c" id="q5c"><label for="q5c">&lt;a&gt;</label></div>
+        <div class="qopt"><input type="radio" name="q5" value="d" id="q5d"><label for="q5d">&lt;url&gt;</label></div>
+      </div>
+
+      <div class="qq" id="b6"><div class="q-num">Question 6 / 12</div><div class="q-text">Qu'est-ce que le DOM en JavaScript ?</div>
+        <div class="qopt"><input type="radio" name="q6" value="a" id="q6a"><label for="q6a">Data Object Module</label></div>
+        <div class="qopt"><input type="radio" name="q6" value="b" id="q6b"><label for="q6b">Dynamic Output Method</label></div>
+        <div class="qopt"><input type="radio" name="q6" value="c" id="q6c"><label for="q6c">Document Object Model</label></div>
+        <div class="qopt"><input type="radio" name="q6" value="d" id="q6d"><label for="q6d">Digital Object Management</label></div>
+      </div>
+
+      <div class="qq" id="b7"><div class="q-num">Question 7 / 12</div><div class="q-text">Différence entre margin et padding en CSS ?</div>
+        <div class="qopt"><input type="radio" name="q7" value="a" id="q7a"><label for="q7a">Ils sont identiques</label></div>
+        <div class="qopt"><input type="radio" name="q7" value="b" id="q7b"><label for="q7b">margin = espace extérieur ; padding = espace intérieur</label></div>
+        <div class="qopt"><input type="radio" name="q7" value="c" id="q7c"><label for="q7c">padding = espace extérieur ; margin = intérieur</label></div>
+        <div class="qopt"><input type="radio" name="q7" value="d" id="q7d"><label for="q7d">margin s'applique au texte uniquement</label></div>
+      </div>
+
+      <div class="qq" id="b8"><div class="q-num">Question 8 / 12</div><div class="q-text">Comment déclarer une variable en JavaScript ES6+ ?</div>
+        <div class="qopt"><input type="radio" name="q8" value="a" id="q8a"><label for="q8a">var maVar = 5;</label></div>
+        <div class="qopt"><input type="radio" name="q8" value="b" id="q8b"><label for="q8b">let maVar = 5; ou const maVar = 5;</label></div>
+        <div class="qopt"><input type="radio" name="q8" value="c" id="q8c"><label for="q8c">int maVar = 5;</label></div>
+        <div class="qopt"><input type="radio" name="q8" value="d" id="q8d"><label for="q8d">dim maVar = 5;</label></div>
+      </div>
+
+      <div class="qq" id="b9"><div class="q-num">Question 9 / 12</div><div class="q-text">Quelle propriété CSS active le Flexbox ?</div>
+        <div class="qopt"><input type="radio" name="q9" value="a" id="q9a"><label for="q9a">display: flex;</label></div>
+        <div class="qopt"><input type="radio" name="q9" value="b" id="q9b"><label for="q9b">layout: flex;</label></div>
+        <div class="qopt"><input type="radio" name="q9" value="c" id="q9c"><label for="q9c">position: flexible;</label></div>
+        <div class="qopt"><input type="radio" name="q9" value="d" id="q9d"><label for="q9d">float: left;</label></div>
+      </div>
+
+      <div class="qq" id="b10"><div class="q-num">Question 10 / 12</div><div class="q-text">Quelle balise HTML insère une image ?</div>
+        <div class="qopt"><input type="radio" name="q10" value="a" id="q10a"><label for="q10a">&lt;picture&gt;</label></div>
+        <div class="qopt"><input type="radio" name="q10" value="b" id="q10b"><label for="q10b">&lt;image&gt;</label></div>
+        <div class="qopt"><input type="radio" name="q10" value="c" id="q10c"><label for="q10c">&lt;img&gt;</label></div>
+        <div class="qopt"><input type="radio" name="q10" value="d" id="q10d"><label for="q10d">&lt;photo&gt;</label></div>
+      </div>
+
+      <div class="qq" id="b11"><div class="q-num">Question 11 / 12</div><div class="q-text">Différence entre id et class en HTML ?</div>
+        <div class="qopt"><input type="radio" name="q11" value="a" id="q11a"><label for="q11a">id est unique ; class peut être réutilisée sur plusieurs éléments</label></div>
+        <div class="qopt"><input type="radio" name="q11" value="b" id="q11b"><label for="q11b">class est unique ; id peut être réutilisée</label></div>
+        <div class="qopt"><input type="radio" name="q11" value="c" id="q11c"><label for="q11c">ils sont identiques</label></div>
+        <div class="qopt"><input type="radio" name="q11" value="d" id="q11d"><label for="q11d">id en CSS, class en JavaScript</label></div>
+      </div>
+
+      <div class="qq" id="b12"><div class="q-num">Question 12 / 12</div><div class="q-text">Quelle méthode JS sélectionne un élément par son id ?</div>
+        <div class="qopt"><input type="radio" name="q12" value="a" id="q12a"><label for="q12a">document.getElement("id")</label></div>
+        <div class="qopt"><input type="radio" name="q12" value="b" id="q12b"><label for="q12b">document.select("#id")</label></div>
+        <div class="qopt"><input type="radio" name="q12" value="c" id="q12c"><label for="q12c">document.getElementById("id")</label></div>
+        <div class="qopt"><input type="radio" name="q12" value="d" id="q12d"><label for="q12d">document.findById("id")</label></div>
+      </div>
+
+      <div style="text-align:center;margin-top:28px;">
+        <button type="button" class="btn btn-p" id="valBtn" onclick="validerQuiz()" style="font-size:1rem;padding:14px 44px;">✅ Valider le Quiz</button>
+      </div>
+    </form>
+
+    <!-- RÉSULTAT -->
+    <div class="quiz-res" id="quizRes">
+      <h2>🏁 Résultats du Quiz</h2>
+      <div class="score-circ"><span id="scoreTxt">0/12</span><small id="scorePct">0%</small></div>
+      <p id="scoreMsg" style="font-size:1.05rem;font-weight:700;margin:8px 0;"></p>
+      <div class="review-list"><h3>📋 Corrigé détaillé</h3><div id="reviewList"></div></div>
+      <div style="margin-top:22px;"><button class="btn btn-p" onclick="recommencer()">🔄 Recommencer</button></div>
+    </div>
+  </main>
+</div>
+
+<!-- ================================================================
+     PAGE 9 — CONTACT
+================================================================ -->
+<div id="page-contact" class="page">
+  <div class="page-header"><h1>📧 Contactez-moi</h1><p>N'hésitez pas à m'envoyer un message !</p></div>
+  <main>
+    <div class="g2">
+      <div class="card">
+        <h2 class="card-title">✉️ Envoyer un message</h2>
+        <form onsubmit="sendContact(event)">
+          <div class="fgroup"><label>👤 Nom complet *</label><input type="text" placeholder="Votre nom et prénom" required></div>
+          <div class="fgroup"><label>📧 Adresse e-mail *</label><input type="email" placeholder="votre@email.com" required></div>
+          <div class="fgroup"><label>📋 Sujet *</label>
+            <select required>
+              <option value="">-- Choisissez un sujet --</option>
+              <option>💼 Collaboration / Projet</option>
+              <option>🎓 Opportunité de stage</option>
+              <option>❓ Question générale</option>
+              <option>🔧 Autre</option>
+            </select>
+          </div>
+          <div class="fgroup"><label>💬 Message *</label><textarea placeholder="Écrivez votre message ici..." required></textarea></div>
+          <button type="submit" class="btn btn-p">📤 Envoyer le message</button>
+          <div class="fsuccess" id="cSuccess">✅ Merci ! Je vous répondrai dans les plus brefs délais.</div>
+        </form>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2 class="card-title">📍 Mes Coordonnées</h2>
+          <div class="irow"><span class="iico">👤</span><div><span class="ilbl">Nom</span><strong>Youssef Ben Salah</strong></div></div>
+          <div class="irow"><span class="iico">🎓</span><div><span class="ilbl">Titre</span><span>Étudiant ingénieur en Génie Informatique</span></div></div>
+          <div class="irow"><span class="iico">🏛️</span><div><span class="ilbl">École</span><span>Institut International de Technologie (IIT)</span></div></div>
+          <div class="irow"><span class="iico">📍</span><div><span class="ilbl">Localisation</span><span>Tunisie</span></div></div>
+          <div class="irow"><span class="iico">📞</span><div><span class="ilbl">Téléphone</span><span>[À compléter]</span></div></div>
+          <div class="irow"><span class="iico">✉️</span><div><span class="ilbl">E-mail</span><span>[À compléter]</span></div></div>
+          <div class="irow"><span class="iico">💼</span><div><span class="ilbl">LinkedIn</span><span>[À compléter]</span></div></div>
+          <div class="irow"><span class="iico">🐙</span><div><span class="ilbl">GitHub</span><span>[À compléter]</span></div></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">⏰ Disponibilité</h2>
+          <p style="font-size:.90rem;color:var(--text-light);">Je lis mes messages régulièrement et réponds dans un délai de <strong>24 à 48 heures</strong>. N'hésitez pas pour toute opportunité de collaboration ou stage.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================================================================
+     PAGE 10 — MODALITÉS
+================================================================ -->
+<div id="page-modalites" class="page">
+  <div class="page-header"><h1>📋 Modalités du Projet</h1><p>Informations sur le mini-projet de Programmation Web I — 2026/2027</p></div>
+  <main>
+    <div class="g2">
+      <div class="card">
+        <h2 class="card-title">📄 Informations du Projet</h2>
+        <div class="irow"><span class="iico">📚</span><div><span class="ilbl">Module</span><span>Programmation Web I</span></div></div>
+        <div class="irow"><span class="iico">🎓</span><div><span class="ilbl">Niveau</span><span>1ère année Génie Informatique</span></div></div>
+        <div class="irow"><span class="iico">🏛️</span><div><span class="ilbl">École</span><span>Institut International de Technologie (IIT)</span></div></div>
+        <div class="irow"><span class="iico">👩‍🏫</span><div><span class="ilbl">Enseignante</span><span>Fatma ELLOUZ</span></div></div>
+        <div class="irow"><span class="iico">🗓️</span><div><span class="ilbl">Année</span><span>2026 — 2027</span></div></div>
+        <div class="irow"><span class="iico">📅</span><div><span class="ilbl">Évaluation</span><span style="color:#dc2626;font-weight:700;">Semaine du 07/12/2026</span></div></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">👨‍💻 Réalisé par</h2>
+        <div class="irow"><span class="iico">👤</span><div><span class="ilbl">Étudiant</span><strong>Youssef Ben Salah</strong></div></div>
+        <div class="irow"><span class="iico">📍</span><div><span class="ilbl">Localisation</span><span>Tunisie</span></div></div>
+        <div class="irow"><span class="iico">📞</span><div><span class="ilbl">Téléphone</span><span>[À compléter]</span></div></div>
+        <div class="irow"><span class="iico">✉️</span><div><span class="ilbl">E-mail</span><span>[À compléter]</span></div></div>
+        <div class="irow"><span class="iico">💼</span><div><span class="ilbl">LinkedIn</span><span>[À compléter]</span></div></div>
+        <div class="irow"><span class="iico">🐙</span><div><span class="ilbl">GitHub</span><span>[À compléter]</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🛠️ Technologies Utilisées</h2>
+      <div class="g3">
+        <div style="text-align:center;padding:18px;background:var(--bg);border-radius:10px;"><div style="font-size:2.2rem;">🌐</div><h3 style="color:var(--primary);margin:8px 0 4px;">HTML5</h3><p style="font-size:.80rem;color:var(--text-light);">Structure des pages</p></div>
+        <div style="text-align:center;padding:18px;background:var(--bg);border-radius:10px;"><div style="font-size:2.2rem;">🎨</div><h3 style="color:var(--primary);margin:8px 0 4px;">CSS3</h3><p style="font-size:.80rem;color:var(--text-light);">Style et mise en page</p></div>
+        <div style="text-align:center;padding:18px;background:var(--bg);border-radius:10px;"><div style="font-size:2.2rem;">⚡</div><h3 style="color:var(--primary);margin:8px 0 4px;">JavaScript</h3><p style="font-size:.80rem;color:var(--text-light);">Interactivité & Quiz</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🗂️ Pages du Site (en un seul fichier)</h2>
+      <div class="g2">
+        <div>
+          <div class="irow"><span class="iico">🏠</span><div><strong>Page 1</strong><span style="color:var(--text-light);margin-left:8px;">Accueil</span></div></div>
+          <div class="irow"><span class="iico">🎓</span><div><strong>Page 2</strong><span style="color:var(--text-light);margin-left:8px;">Formation</span></div></div>
+          <div class="irow"><span class="iico">💻</span><div><strong>Page 3</strong><span style="color:var(--text-light);margin-left:8px;">Compétences</span></div></div>
+          <div class="irow"><span class="iico">💼</span><div><strong>Page 4</strong><span style="color:var(--text-light);margin-left:8px;">Stages & Expériences</span></div></div>
+          <div class="irow"><span class="iico">🔬</span><div><strong>Page 5</strong><span style="color:var(--text-light);margin-left:8px;">Manifestations Scientifiques</span></div></div>
+        </div>
+        <div>
+          <div class="irow"><span class="iico">📚</span><div><strong>Page 6</strong><span style="color:var(--text-light);margin-left:8px;">Matières & Projets</span></div></div>
+          <div class="irow"><span class="iico">⭐</span><div><strong>Page 7</strong><span style="color:var(--text-light);margin-left:8px;">Passions & Personnalité</span></div></div>
+          <div class="irow"><span class="iico">🧩</span><div><strong>Page 8</strong><span style="color:var(--text-light);margin-left:8px;">Quiz (12 questions + correction)</span></div></div>
+          <div class="irow"><span class="iico">📧</span><div><strong>Page 9</strong><span style="color:var(--text-light);margin-left:8px;">Contact</span></div></div>
+          <div class="irow"><span class="iico">📋</span><div><strong>Page 10</strong><span style="color:var(--text-light);margin-left:8px;">Modalités</span></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2026 <strong>Youssef Ben Salah</strong> — Étudiant ingénieur en Génie Informatique | Institut International de Technologie (IIT)</p>
+</footer>
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+/* ===== NAVIGATION SPA ===== */
+function showPage(id) {
+  // Masquer toutes les pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Désactiver tous les liens nav
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  // Afficher la page cible
+  document.getElementById('page-' + id).classList.add('active');
+  // Activer le lien nav correspondant
+  const navLink = document.getElementById('nav-' + id);
+  if (navLink) navLink.classList.add('active');
+  // Scroll en haut
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ===== CONTACT FORM ===== */
+function sendContact(e) {
+  e.preventDefault();
+  const success = document.getElementById('cSuccess');
+  success.style.display = 'block';
+  e.target.reset();
+  setTimeout(() => { success.style.display = 'none'; }, 5000);
+}
+
+/* ===== QUIZ ===== */
+const QD = [
+  { n:'q1',  q:"Que signifie HTML ?",                              ans:'b', ok:'HyperText Markup Language',          opts:{a:'HyperText Machine Language',b:'HyperText Markup Language',c:'HyperText Modern Language',d:'HighText Markup Language'} },
+  { n:'q2',  q:"Balise HTML titre niveau 1 ?",                     ans:'b', ok:'<h1>',                               opts:{a:'<title>',b:'<h1>',c:'<header>',d:'<h6>'} },
+  { n:'q3',  q:"Que signifie CSS ?",                               ans:'c', ok:'Cascading Style Sheets',             opts:{a:'Computer Style Sheets',b:'Creative Style System',c:'Cascading Style Sheets',d:'Colorful Style Sheets'} },
+  { n:'q4',  q:"Propriété CSS couleur du texte ?",                 ans:'a', ok:'color',                             opts:{a:'color',b:'text-color',c:'font-color',d:'foreground-color'} },
+  { n:'q5',  q:"Balise HTML lien hypertexte ?",                    ans:'c', ok:'<a>',                               opts:{a:'<link>',b:'<href>',c:'<a>',d:'<url>'} },
+  { n:'q6',  q:"DOM en JavaScript ?",                              ans:'c', ok:'Document Object Model',             opts:{a:'Data Object Module',b:'Dynamic Output Method',c:'Document Object Model',d:'Digital Object Management'} },
+  { n:'q7',  q:"Différence margin / padding CSS ?",                ans:'b', ok:'margin = extérieur ; padding = intérieur', opts:{a:'Identiques',b:'margin = extérieur ; padding = intérieur',c:'padding = extérieur ; margin = intérieur',d:"margin s'applique au texte"} },
+  { n:'q8',  q:"Déclarer une variable JS ES6+ ?",                  ans:'b', ok:'let ou const',                      opts:{a:'var maVar = 5;',b:'let maVar = 5; ou const maVar = 5;',c:'int maVar = 5;',d:'dim maVar = 5;'} },
+  { n:'q9',  q:"Propriété CSS pour Flexbox ?",                     ans:'a', ok:'display: flex;',                   opts:{a:'display: flex;',b:'layout: flex;',c:'position: flexible;',d:'float: left;'} },
+  { n:'q10', q:"Balise HTML pour une image ?",                     ans:'c', ok:'<img>',                            opts:{a:'<picture>',b:'<image>',c:'<img>',d:'<photo>'} },
+  { n:'q11', q:"Différence id / class en HTML ?",                  ans:'a', ok:'id est unique ; class réutilisable', opts:{a:'id unique ; class réutilisable',b:'class unique ; id réutilisable',c:'identiques',d:'id en CSS, class en JS'} },
+  { n:'q12', q:"Méthode JS pour sélectionner par id ?",           ans:'c', ok:'document.getElementById("id")',     opts:{a:'document.getElement("id")',b:'document.select("#id")',c:'document.getElementById("id")',d:'document.findById("id")'} },
+];
+
+function validerQuiz() {
+  let score = 0, html = '', ok = true;
+  QD.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="${q.n}"]:checked`);
+    if (!sel) { ok = false; return; }
+    const isOk = sel.value === q.ans;
+    if (isOk) score++;
+    // Colorier les options
+    document.querySelectorAll(`input[name="${q.n}"]`).forEach(r => {
+      const opt = r.closest('.qopt');
+      if (r.value === q.ans) opt.classList.add('c-ok');
+      else if (r.value === sel.value && !isOk) opt.classList.add('c-err');
+      r.disabled = true;
+    });
+    const ico = isOk ? '✅' : '❌';
+    const cls = isOk ? 'a-ok' : 'a-err';
+    const detail = isOk
+      ? `<span class="${cls}">✔ ${q.ok}</span>`
+      : `<span class="${cls}">✘ Votre réponse : ${q.opts[sel.value]}<br>✔ Correct : ${q.ok}</span>`;
+    html += `<div class="a-item"><span>${ico}</span><div><div class="a-q">Q${i+1}. ${q.q}</div><div class="a-ans">${detail}</div></div></div>`;
+  });
+  if (!ok) { alert('⚠️ Veuillez répondre à toutes les questions !'); return; }
+  const pct = Math.round((score / QD.length) * 100);
+  document.getElementById('scoreTxt').textContent = `${score}/${QD.length}`;
+  document.getElementById('scorePct').textContent = `${pct}%`;
+  document.getElementById('reviewList').innerHTML  = html;
+  const msgs = [[100,'🏆 Parfait ! Score maximal, félicitations !'],[75,'👏 Très bien ! Vous maîtrisez le développement web.'],[50,'👍 Pas mal ! Continuez à vous améliorer.'],[0,'📚 Il faut réviser ! Ne lâchez pas.']];
+  document.getElementById('scoreMsg').textContent = msgs.find(([t]) => pct >= t)[1];
+  const res = document.getElementById('quizRes');
+  res.style.display = 'block';
+  res.scrollIntoView({ behavior:'smooth', block:'start' });
+  document.getElementById('valBtn').disabled = true;
+}
+
+function recommencer() {
+  document.getElementById('quizForm').reset();
+  document.getElementById('quizRes').style.display = 'none';
+  document.querySelectorAll('.qopt').forEach(o => { o.classList.remove('c-ok','c-err'); o.querySelector('input').disabled = false; });
+  document.getElementById('valBtn').disabled = false;
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+</script>
+
+</body>
+</html>

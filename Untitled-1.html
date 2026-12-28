@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script language="javascript">
+
+        function choixprop(id) {
+
+            for (let i = 0; i < 3; i++) {
+
+                if (document.getElementById(id).choix[i].checked) {
+
+                    alert("Vous avez choisi la proposition " + (i + 1));
+
+                }
+
+            }
+
+        }
+
+    </script>
+</head>
+
+<body>
+
+    Entrez votre choix :
+
+    <form id="form">
+
+        <input type="radio" name="choix" value="1">
+        Choix numéro 1<br>
+
+        <input type="radio" name="choix" value="2">
+        Choix numéro 2<br>
+
+        <input type="radio" name="choix" value="3">
+        Choix numéro 3<br>
+
+        <input type="button" value="Quel est votre choix ?" onclick="choixprop('form')">
+
+    </form>
+
+</body>
+
+</html>
